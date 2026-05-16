@@ -61,7 +61,7 @@ function isFirefox(): boolean {
 // in the settings page still lets them opt in manually.
 function getDefaultSettings(): Settings {
   return {
-    whisperModel: 'Xenova/whisper-small',
+    whisperModel: 'Xenova/whisper-base',
     webGpuEnabled: !isFirefox(),
   };
 }

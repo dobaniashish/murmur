@@ -1,4 +1,4 @@
-import { Tick01Icon } from '@hugeicons/core-free-icons';
+import { ArrowLeft02Icon, Tick01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 
 import {
@@ -11,6 +11,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 
+import { useNavigation } from '@/components/providers/navigation-provider';
 import {
   WHISPER_MODELS,
   type WhisperModel,
@@ -27,9 +28,22 @@ export function SettingsPage() {
     setWhisperModel,
     setWebGpuEnabled,
   } = useSettings();
+  const { setCurrentPage } = useNavigation();
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4 px-4 py-8">
+      <button
+        type="button"
+        onClick={() => setCurrentPage('home')}
+        className="text-muted-foreground hover:text-foreground flex w-fit cursor-pointer items-center gap-1.5 text-sm transition-colors"
+      >
+        <HugeiconsIcon
+          icon={ArrowLeft02Icon}
+          strokeWidth={2}
+          className="size-4"
+        />
+        Home
+      </button>
       <h1 className="text-2xl font-bold">Settings</h1>
 
       {/* Model Settings */}

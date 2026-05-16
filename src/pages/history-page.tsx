@@ -1,4 +1,5 @@
 import {
+  ArrowLeft02Icon,
   Clock01Icon,
   Copy01Icon,
   Delete02Icon,
@@ -24,6 +25,7 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 
+import { useNavigation } from '@/components/providers/navigation-provider';
 import { useTranscriptionHistory } from '@/components/providers/transcription-history-provider';
 
 function formatDate(timestamp: number): string {
@@ -36,12 +38,25 @@ function formatDate(timestamp: number): string {
 export function HistoryPage() {
   const { history, removeFromHistory, clearHistory } =
     useTranscriptionHistory();
+  const { setCurrentPage } = useNavigation();
 
   const [clearAllOpen, setClearAllOpen] = useState(false);
   const [deleteItemId, setDeleteItemId] = useState<string | null>(null);
 
   return (
     <div className="mx-auto flex h-full max-w-3xl flex-col gap-4 px-4 py-8">
+      <button
+        type="button"
+        onClick={() => setCurrentPage('home')}
+        className="text-muted-foreground hover:text-foreground flex w-fit cursor-pointer items-center gap-1.5 text-sm transition-colors"
+      >
+        <HugeiconsIcon
+          icon={ArrowLeft02Icon}
+          strokeWidth={2}
+          className="size-4"
+        />
+        Home
+      </button>
       {history.length === 0 ? (
         <>
           <div className="flex h-full max-w-3xl flex-col items-center justify-center">

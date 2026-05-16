@@ -19,10 +19,17 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
+  useSidebar,
 } from './ui/sidebar';
 
 export function AppSidebar() {
   const { currentPage, setCurrentPage } = useNavigation();
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  const navigateTo = (page: Page) => {
+    setCurrentPage(page);
+    if (isMobile) setOpenMobile(false);
+  };
 
   const navMain: { title: string; page: Page; icon: React.ReactNode }[] = [
     {
@@ -57,7 +64,7 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton
               className="hover:bg-sidebar hover:text-sidebar-accent-foreground data-[slot=sidebar-menu-button]:p-1.5!"
-              onClick={() => setCurrentPage('home')}
+              onClick={() => navigateTo('home')}
             >
               <HugeiconsIcon
                 icon={AiVoiceGeneratorIcon}
@@ -78,7 +85,7 @@ export function AppSidebar() {
               <SidebarMenuItem key={item.page}>
                 <SidebarMenuButton
                   isActive={currentPage === item.page}
-                  onClick={() => setCurrentPage(item.page)}
+                  onClick={() => navigateTo(item.page)}
                 >
                   {item.icon}
                   <span>{item.title}</span>
