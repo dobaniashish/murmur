@@ -1,9 +1,15 @@
+import { AppContent } from './components/app-content';
+import { AppLayout } from './components/app-layout';
+import { NavigationProvider } from './components/providers/navigation-provider';
+
 export function App() {
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <div className="font-medium">Hello World</div>
-    </div>
-  )
+    <NavigationProvider>
+      <AppLayout>
+        <AppContent />
+      </AppLayout>
+    </NavigationProvider>
+  );
 }
 
-export default App
+export default App;
