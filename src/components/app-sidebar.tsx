@@ -45,7 +45,7 @@ export function AppSidebar() {
   const navSecondary = [
     {
       title: 'Feedback',
-      url: '#',
+      url: 'https://github.com/dobaniashish/murmur/issues',
       icon: <HugeiconsIcon icon={SentIcon} strokeWidth={2} />,
     },
   ];
@@ -92,7 +92,16 @@ export function AppSidebar() {
             <SidebarMenu>
               {navSecondary.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton render={<a href={item.url} />} size="sm">
+                  <SidebarMenuButton
+                    render={
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      />
+                    }
+                    size="sm"
+                  >
                     {item.icon}
                     <span>{item.title}</span>
                   </SidebarMenuButton>
